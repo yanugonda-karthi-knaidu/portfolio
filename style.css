@@ -1,0 +1,142 @@
+/* style.css - Final Version */
+
+/* ========== Root Variables ========== */
+:root {
+  --primary-light: #007bff;
+  --primary-dark: #1e90ff;
+  --bg-light: #f8f9fa;
+  --bg-dark: #121212;
+  --text-light: #212529;
+  --text-dark: #f8f9fa;
+  --accent: #ff6f61;
+}
+
+/* ========== Base Styles ========== */
+body {
+  font-family: 'Segoe UI', sans-serif;
+  transition: background-color 0.5s, color 0.5s;
+  background-color: var(--bg-light);
+  color: var(--text-light);
+}
+
+.dark-mode {
+  background-color: var(--bg-dark);
+  color: var(--text-dark);
+}
+
+.container {
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+
+/* ========== Hero Section ========== */
+#hero {
+  background: linear-gradient(to right, var(--primary-light), var(--accent));
+  color: white;
+  padding: 60px 20px;
+  text-align: center;
+  position: relative;
+  animation: fadeIn 1.5s ease;
+}
+
+#hero img {
+  border-radius: 50%;
+  width: 160px;
+  height: 160px;
+  object-fit: cover;
+  margin-bottom: 20px;
+  border: 5px solid white;
+  animation: zoomIn 1s ease;
+}
+
+/* ========== Section Headings ========== */
+.section-title {
+  font-size: 2rem;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 40px;
+  animation: fadeInUp 1s ease-in-out;
+}
+
+/* ========== Cards ========== */
+.card {
+  transition: transform 0.3s, box-shadow 0.3s;
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* ========== Buttons ========== */
+button, .btn {
+  transition: all 0.3s ease;
+}
+
+.btn-primary {
+  background-color: var(--primary-light);
+  border: none;
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-dark);
+}
+
+.btn-danger {
+  background-color: #dc3545;
+}
+
+.btn-warning {
+  background-color: #ffc107;
+  color: black;
+}
+
+/* ========== Admin Panel ========== */
+#adminPanel {
+  background: #eee;
+  padding: 20px;
+  border-radius: 15px;
+}
+
+.dark-mode #adminPanel {
+  background: #333;
+}
+
+/* ========== Toast ========== */
+.toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 9999;
+  opacity: 0.95;
+}
+
+/* ========== Animations ========== */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes zoomIn {
+  from { transform: scale(0.5); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from { transform: translateY(40px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* ========== Media Queries ========== */
+@media (max-width: 768px) {
+  #hero img {
+    width: 120px;
+    height: 120px;
+  }
+
+  .section-title {
+    font-size: 1.5rem;
+  }
+}

@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Karthik Naidu - Portfolio</title>
+  <style>
+    :root {
+      --primary: #8476ef;
+      --accent: #00cec9;
+      --bg-light: #f1f2f6;
+      --bg-dark: #2d3436;
+      --text-light: #ffffff;
+      --text-dark: #2d3436;
+    }
+
+
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--bg-light);
+      color: var(--text-dark);
+      transition: all 0.5s ease;
+    }
+    body.dark-mode {
+      background: var(--bg-dark);
+      color: var(--text-light);
+    }
+    body.dark-mode .navbar,
+    body.dark-mode footer {
+      background-color: #1f1f1f !important;
+    }
+
+    body.dark-mode .hero-section {
+      background: linear-gradient(135deg, #00cec9, #00b894, #0984e3);
+      color: #dfe6e9;
+    }
+
+
+    .dark-mode {
+      background: var(--bg-dark);
+      color: var(--text-light);
+    }
+
+    .dark-mode .navbar,
+    .dark-mode footer {
+      background-color: #1f1f1f !important;
+    }
+    .dark-mode .hero-section {
+      background: linear-gradient(135deg, #00cec9, #00b894, #0984e3);
+      color: #dfe6e9;
+    }
+    .dark-mode .navbar-brand,
+    .dark-mode .nav-link,
+    .dark-mode footer a {
+      color: var(--text-light) !important;
+      transition: color 0.3s ease;
+    }
+    .dark-mode .nav-link:hover,
+    .dark-mode footer a:hover {
+      color: var(--accent) !important;
+    }
+    .dark-mode .navbar-toggler {
+      border-color: var(--accent);
+    }
+
+    .dark-mode .navbar-toggler-icon {
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='var(--accent)' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    }
+    .dark-mode .navbar .nav-link {
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+    .dark-mode .navbar .nav-link:hover {
+      color: var(--accent) !important;
+    }
+    .dark-mode .navbar .btn-outline-light {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+
+    .navbar {
+      background: var(--primary);
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .navbar-brand,
+    .nav-link,
+    footer a {
+      color: var(--text-light) !important;
+      transition: color 0.3s ease;
+    }
+
+    .nav-link:hover,
+    footer a:hover {
+      color: var(--accent) !important;
+    }
+
+    .hero-section {
+      background: linear-gradient(135deg, #81ecec, #74b9ff, #a29bfe);
+      color: #2d3436;
+      padding: 80px 20px 100px;
+      animation: fadeIn 1s ease-in-out;
+    }
+    .hero-section h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .hero-section p {
+      font-size: 1.2rem;
+      margin-bottom: 1.5rem;
+    }
+    .hero-section .profile-img {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      border: 5px solid #ffffff;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    }
+    .hero-section .profile-img:hover {
+      transform: scale(1.05);
+      transition: transform 0.3s ease;
+    }
+
+    .profile-img {
+      width: 150px;
+      height: 150px;
+      border: 5px solid #fff;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    }
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 20px;
+    }
+    section {
+      padding: 40px 0;
+    }
+
+
+    section h2 {
+      color: var(--primary);
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    ul li {
+      margin-bottom: 0.5rem;
+    }
+    form {
+      max-width: 600px;
+      margin: auto;
+      background: var(--bg-light);
+      padding: 20px;
+      border-radius: 0.5rem;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+    form .form-label {
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+    form .form-control {
+      border-radius: 0.5rem;
+      border: 1px solid #ccc;
+      padding: 10px;
+      margin-bottom: 1rem;
+    }
+    form .form-control:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 0.2rem rgba(0, 206, 201, 0.25);
+    }
+
+    form .form-control::placeholder {
+      color: #8d8a8a;
+    }
+
+
+    form input, form textarea {
+      border-radius: 0.5rem;
+      border: 1px solid #ccc;
+    }
+
+    form button {
+      background: var(--primary);
+      border: none;
+      border-radius: 0.5rem;
+      padding: 0.5rem 1.5rem;
+    }
+    form button {
+      color: var(--text-light);
+      font-weight: 600;
+      transition: background 0.3s ease;
+    }
+    form button:hover {
+      background: var(--accent);
+    }
+    form button:focus {
+      box-shadow: 0 0 0 0.2rem rgba(0, 206, 201, 0.5);
+    }
+
+    form button:active {
+      background: var(--accent);
+      color: var(--text-light);
+    }
+    form button:disabled {
+      color: var(--text-light);
+      background: transparent;
+      border-color: var(--accent);
+      opacity: 0.65;
+    }
+  
+ .about-box {
+    background: #2d3436;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .about-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  }
+
+  .about-img {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border: 5px solid var(--primary);
+    transition: transform 0.3s ease;
+  }
+  .about-img:hover {
+    transform: scale(1.05);
+  }
+
+  @media (max-width: 767px) {
+    .about-img {
+      width: 150px;
+      height: 150px;
+    }
+  }
+
+  .fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeInUp 1s ease forwards;
+  }
+
+  @keyframes fadeInUp {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+      .skill-card {
+    background: linear-gradient(135deg, #ffffff, #f9f9f9);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .skill-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  }
+
+  .progress-container {
+    background-color: #ddd;
+    border-radius: 30px;
+    height: 14px;
+    margin-top: 10px;
+    overflow: hidden;
+  }
+
+  .progress-bar {
+    height: 100%;
+    width: 0;
+    border-radius: 30px;
+    text-align: right;
+    line-height: 14px;
+    font-size: 0.75rem;
+    padding-right: 8px;
+    color: white;
+    transition: width 1.5s ease;
+  }
+
+  .progress-bar::after {
+    content: attr(data-percent);
+    position: absolute;
+    right: 30px;
+    font-weight: bold;
+    font-size: 0.8rem;
+    top: 20px;
+    color: #b5b0b0;
+  }
+
+  .progress-bar.html { background: linear-gradient(to right, #ff7675, #fd79a8); }
+  .progress-bar.css { background: linear-gradient(to right, #74b9ff, #0984e3); }
+  .progress-bar.js { background: linear-gradient(to right, #ffeaa7, #fdcb6e); color: #000; }
+  .progress-bar.responsive { background: linear-gradient(to right, #55efc4, #00cec9); }
+  .progress-bar.storage { background: linear-gradient(to right, #a29bfe, #6c5ce7); }
+
+  body.dark-mode .skill-card {
+    background: #2d3436;
+    color: #dfe6e9;
+  }
+
+  .certificate-card {
+  background: linear-gradient(145deg, #ffffff, #f1f1f1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.certificate-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+.certificate-img {
+  height: 180px;
+  object-fit: cover;
+  width: 100%;
+}
+
+.certificate-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #2d3436;
+}
+
+.dark-mode .certificate-card {
+  background: #1f1f1f;
+  color: #dfe6e9;
+}
+
+.dark-mode .certificate-title {
+  color: #dfe6e9;
+}
+
+
+
+    
+    footer {
+      background: var(--bg-dark);
+      color: var(--text-light);
+      padding: 20px 0;
+      position: relative;
+    }
+
+
+    footer {
+      background-color: var(--primary);
+      margin-top: 40px;
+    }
+    footer p {
+      margin: 0;
+    }
+    footer a {
+      color: var(--text-light);
+      margin: 0 10px;
+      text-decoration: none;
+    }
+    footer a:hover {
+      color: var(--accent);
+    }
+    footer .container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+    footer .container div {
+      margin-top: 10px;
+    }
+
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+    @media (max-width: 768px) {
+      .hero-section {
+        padding: 60px 20px 80px;
+      }
+      .profile-img {
+        width: 120px;
+        height: 120px;
+      }
+    }
+    @media (max-width: 576px) {
+      .hero-section {
+        padding: 40px 20px 60px;
+      }
+      .profile-img {
+        width: 100px;
+        height: 100px;
+      }
+    }
+    .navbar-toggler {
+      border-color: var(--accent);
+    }
+
+    .navbar-toggler-icon {
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='var(--accent)' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    }
+
+    .navbar .nav-link {
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    .navbar .nav-link:hover {
+      color: var(--accent) !important;
+    }
+
+    .navbar .btn-outline-light {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .navbar .btn-outline-light:hover {
+      background-color: var(--accent);
+      color: var(--text-light);
+    }
+    .navbar .btn-outline-light:focus {
+      box-shadow: 0 0 0 0.2rem rgba(0, 206, 201, 0.5);
+    }
+    .navbar .btn-outline-light:active {
+      background-color: var(--accent);
+      color: var(--text-light);
+    }
+
+    .navbar .btn-outline-light:disabled {
+      color: var(--text-light);
+      background-color: transparent;
+      border-color: var(--accent);
+      opacity: 0.65;
+    }
+
+    #backToTop {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      display: none;
+      z-index: 1000;
+    }
+
+  </style>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const toggle = document.getElementById("themeToggle");
+      const isDark = localStorage.getItem("theme") === "dark";
+      if (isDark) document.body.classList.add("dark-mode");
+
+      toggle.addEventListener("click", () => {
+        document.body.classList.toggle("dark-mode");
+        localStorage.setItem("theme", document.body.classList.contains("dark-mode") ? "dark" : "light");
+      });
+    });
+
+    window.addEventListener("scroll", function () {
+      const navbar = document.querySelector(".navbar");
+      if (window.scrollY > 50) {
+        navbar.classList.add("shadow");
+      } else {
+        navbar.classList.remove("shadow");
+      }
+    });
+
+    window.addEventListener("resize", function () {
+      const navbar = document.querySelector(".navbar");
+      if (window.innerWidth < 768) {
+        navbar.classList.add("mobile");
+      } else {
+        navbar.classList.remove("mobile");
+      }
+    });
+    document.addEventListener("DOMContentLoaded", function () {
+      const navbar = document.querySelector(".navbar");
+      const toggleButton = document.querySelector(".navbar-toggler");
+
+      toggleButton.addEventListener("click", function () {
+        navbar.classList.toggle("show");
+      });
+
+      window.addEventListener("resize", function () {
+        if (window.innerWidth >= 992) {
+          navbar.classList.remove("show");
+        }
+      });
+    });
+    document.addEventListener("DOMContentLoaded", function () {
+      const navbar = document.querySelector(".navbar");
+      const toggleButton = document.querySelector(".navbar-toggler");
+
+      toggleButton.addEventListener("click", function () {
+        navbar.classList.toggle("show");
+      });
+
+      window.addEventListener("resize", function () {
+        if (window.innerWidth >= 992) {
+          navbar.classList.remove("show");
+        }
+      });
+    });
+    document.addEventListener("DOMContentLoaded", function () {
+      const navbar = document.querySelector(".navbar");
+      const toggleButton = document.querySelector(".navbar-toggler");
+
+      toggleButton.addEventListener("click", function () {
+        navbar.classList.toggle("show");
+      });
+
+      window.addEventListener("resize", function () {
+        if (window.innerWidth >= 992) {
+          navbar.classList.remove("show");
+        }
+      });
+    });
+
+      document.addEventListener("DOMContentLoaded", function () {
+        const navbar = document.querySelector(".navbar");
+        const toggleButton = document.querySelector(".navbar-toggler");
+
+        toggleButton.addEventListener("click", function () {
+          navbar.classList.toggle("show");
+        });
+
+        window.addEventListener("resize", function () {
+          if (window.innerWidth >= 992) {
+            navbar.classList.remove("show");
+          }
+        });
+      });
+  
+  document.addEventListener("DOMContentLoaded", () => {
+    const fadeInElement = document.querySelector(".fade-in");
+    const observer = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            fadeInElement.classList.add("animate");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.3 }
+    );
+
+    if (fadeInElement) observer.observe(fadeInElement);
+  });
+
+ <!-- skills cards -->
+  document.addEventListener("DOMContentLoaded", () => {
+    const progressBars = document.querySelectorAll(".progress-bar");
+
+    function animateProgress() {
+      progressBars.forEach(bar => {
+        const percent = bar.getAttribute("data-percent");
+        bar.style.width = percent;
+      });
+    }
+
+    // Animate when in viewport
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateProgress();
+          observer.disconnect(); // Run only once
+        }
+      });
+    }, { threshold: 0.3 });
+
+    if (progressBars.length > 0) {
+      observer.observe(progressBars[0].closest(".skill-card"));
+    }
+  });
+
+      // certificate section
+  const certificateGrid = document.getElementById("certificateGrid");
+  const modalContent = document.getElementById("modalContent");
+
+  // Sample certificates - Replace/add via localStorage from admin
+  const certificates = JSON.parse(localStorage.getItem("certificates")) || [
+    {
+      title: "Python Certificate - IBM",
+      file: "certificates/python_ibm.jpg"
+    },
+    {
+      title: "Prompt Engineering - IBM",
+      file: "certificates/prompt_ibm.pdf"
+    }
+  ];
+
+  function renderCertificates() {
+    certificateGrid.innerHTML = "";
+    certificates.forEach((cert, index) => {
+      const isPDF = cert.file.endsWith(".pdf");
+      const preview = isPDF
+        ? 'https://cdn-icons-png.flaticon.com/512/337/337946.png'
+        : cert.file;
+
+      const card = `
+        <div class="col-md-6 col-lg-4 mb-4">
+          <div class="certificate-card shadow-sm p-3 h-100">
+            <img src="${preview}" class="certificate-img mb-3 rounded" alt="Certificate Preview">
+            <h5 class="certificate-title">${cert.title}</h5>
+            <button class="btn btn-outline-primary mt-2" onclick="viewCertificate('${cert.file}', '${cert.title}')">View</button>
+          </div>
+        </div>`;
+      certificateGrid.innerHTML += card;
+    });
+  }
+
+  function viewCertificate(file, title) {
+    const isPDF = file.endsWith(".pdf");
+    const content = isPDF
+      ? `<embed src="${file}" type="application/pdf" width="100%" height="600px"/>`
+      : `<img src="${file}" alt="${title}" class="img-fluid rounded">`;
+
+    modalContent.innerHTML = content;
+    const modal = new bootstrap.Modal(document.getElementById("certificateModal"));
+    modal.show();
+  }
+
+  renderCertificates();
+</script>
+
+
+
+
+</head>
+<body>
+  <!-- ========== Navbar ========== -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark px-4 fixed-top">
+    <a class="navbar-brand fw-bold" href="#">Karthik Naidu</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" title="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+        <li class="nav-item"><a class="nav-link" href="#certificates">Certificates</a></li>
+        <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+        <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact Me</a></li>
+        <li class="nav-item"><a class="btn btn-outline-light ms-2" href="admin.html">Admin Login</a></li>
+        <li class="nav-item"><button class="btn btn-outline-light ms-2" id="themeToggle">Theme </button></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ========== Hero Section ========== -->
+  <section class="hero-section text-center py-5 mt-5" id="home">
+    <img src="profile.jpg" class="profile-img rounded-circle mb-3" alt="Profile" />
+    <h1 class="display-4">Yanugonda Karthik Naidu</h1>
+    <p class="lead">Full Stack Web Developer | B.Tech CSE @ SVCET </p>
+  </section>
+
+
+ <!-- ========== About Me Section ========== -->
+<section class="container py-5" id="about">
+  <h2 class="mb-4 text-center">About Me</h2>
+  <div class="row align-items-center fade-in shadow rounded p-4 bg-white about-box">
+    <div class="col-md-4 text-center mb-4 mb-md-0">
+      <img src="profile.jpg" alt="Karthik Naidu" class="img-fluid rounded-circle shadow-lg about-img">
+    </div>
+    <div class="col-md-8">
+      <h3 class="fw-bold text-primary">Yanugonda Karthik Naidu</h3>
+      <p class="text-muted">
+        I am a passionate <strong>Full Stack Web Developer</strong> currently pursuing my B.Tech in Computer Science and Engineering at <strong>Sri Venkateswara College of Engineering and Technology (SVCET)</strong>.
+        I specialize in building responsive, modern web applications using HTML, CSS, JavaScript, and Bootstrap. My hands-on projects include a dynamic Weather Dashboard, E-commerce Landing Page, and an interactive To-Do List Web App.
+      </p>
+      <p class="text-muted">
+        I also create faceless Instagram content and am undergoing a <strong>3-month web development internship</strong>. I’m enthusiastic about creating user-friendly experiences and constantly learning new technologies in the web ecosystem.
+      </p>
+    </div>
+  </div>
+</section>
+
+  <!-- ========== Skills Section ========== -->
+<section class="container py-5" id="skills">
+  <h2 class="mb-4 text-center">My Skills</h2>
+  <div class="row gy-4">
+
+    <!-- Skill Item -->
+    <div class="col-md-6">
+      <div class="skill-card p-4 rounded shadow-sm">
+        <h5 class="fw-bold">HTML5</h5>
+        <div class="progress-container">
+          <div class="progress-bar html" data-percent="95%"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="skill-card p-4 rounded shadow-sm">
+        <h5 class="fw-bold">CSS3 & Bootstrap</h5>
+        <div class="progress-container">
+          <div class="progress-bar css" data-percent="90%"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="skill-card p-4 rounded shadow-sm">
+        <h5 class="fw-bold">JavaScript (ES6+)</h5>
+        <div class="progress-container">
+          <div class="progress-bar js" data-percent="85%"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="skill-card p-4 rounded shadow-sm">
+        <h5 class="fw-bold">Responsive Design</h5>
+        <div class="progress-container">
+          <div class="progress-bar responsive" data-percent="90%"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="skill-card p-4 rounded shadow-sm">
+        <h5 class="fw-bold">LocalStorage Integration</h5>
+        <div class="progress-container">
+          <div class="progress-bar storage" data-percent="80%"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+  <!-- ========== Certificates Section ========== -->
+<section class="container py-5" id="certificates">
+  <h2 class="text-center mb-4">Certificates</h2>
+  <div class="row" id="certificateGrid">
+    <!-- Certificates will be dynamically added here -->
+  </div>
+</section>
+
+<!-- Modal for Viewing Certificate -->
+<div class="modal fade" id="certificateModal" tabindex="-1" aria-labelledby="certificateModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="certificateModalLabel">Certificate Preview</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body text-center" id="modalContent">
+        <!-- Preview goes here -->
+      </div>
+    </div>
+  </div>
+</div>
+
+
+  <!-- ========== Experience Section ========== -->
+  <section class="container py-4" id="experience">
+    <h2 class="mb-3">Experience</h2>
+    <ul>
+      <li>Web Development Intern - 3 months ongoing internship experience</li>
+    </ul>
+  </section>
+
+  <!-- ========== Education Section ========== -->
+  <section class="container py-4" id="education">
+    <h2 class="mb-3">Education</h2>
+    <ul>
+      <li><strong>B.Tech CSE</strong> - Sri Venkateswara College of Engineering and Technology (SVCET)</li>
+      <li><strong>12th</strong> - Sri Madanapalli Jr College, 91%</li>
+      <li><strong>10th</strong> - APSWR School, 87%</li>
+    </ul>
+  </section>
+
+  <!-- ========== Contact Section ========== -->
+  <section class="container py-5" id="contact">
+    <h2>Contact Me</h2>
+    <form>
+      <div class="mb-3">
+        <label for="name" class="form-label">Name</label>
+        <input type="text" class="form-control" id="name" placeholder="Your Name">
+      </div>
+      <div class="mb-3">
+        <label for="email" class="form-label">Email</label>
+        <input type="email" class="form-control" id="email" placeholder="example@gmail.com">
+      </div>
+  <button id="backToTop" class="btn btn-primary" type="button">Back to Top</button>
+        <label for="message" class="form-label">Message</label>
+        <textarea class="form-control" id="message" rows="4" placeholder="Your message..."></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary">Send</button>
+    </form>
+  </section>
+  
+  <!-- ========== Back to Top Button ========== -->
+  <button id="backToTop" class="btn btn-primary">Back to Top</button>
+  <script>
+    const backToTopButton = document.getElementById("backToTop");
+    window.addEventListener("scroll", function () {
+      if (window.scrollY > 300) {
+        backToTopButton.style.display = "block";
+      } else {
+        backToTopButton.style.display = "none";
+      }
+    });
+
+    backToTopButton.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
+
+
+
+
+
+  <!-- ========== Footer ========== -->
+  <footer class="bg-dark text-white text-center py-4">
+    <div class="container">
+      <p>&copy; 2025 Yanugonda Karthik Naidu. All rights reserved.</p>
+      <div>
+        <a href="#home" class="text-white mx-2">Home</a>
+        <a href="#contact" class="text-white mx-2">Contact Me</a>
+        <a href="admin.html" class="text-white mx-2">Admin Login</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
