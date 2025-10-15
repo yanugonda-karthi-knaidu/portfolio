@@ -1,8 +1,12 @@
 # Web Development Internship Project
 Company: SNESTRON SYSTEMS PRIVATE LIMITED
+
 Intern Name: Yanugonda Karthik Naidu
+
 Intern ID: ST4WFE96
+
 Internship Duration: 12 WEEKS (July 15, 2025 – October 15, 2025)
+
 Mentor: Neela Santhosh
 
 # DESCRIPTION
